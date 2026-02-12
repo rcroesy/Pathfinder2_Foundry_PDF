@@ -8,12 +8,253 @@ import shutil
 import subprocess
 import argparse
 from dataclasses import dataclass
-from typing import Dict
+from typing import Dict, Optional, Tuple
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 import mimetypes
 from datetime import datetime
 from pathlib import Path
+
+try:
+    import deepl
+except Exception:
+    deepl = None
+
+LOCALE_DIR = Path("locale")
+
+
+def load_env_file(path: Path = Path(".env")) -> None:
+    if not path.exists():
+        return
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+    except Exception:
+        return
+
+
+def _get_deepl_translator() -> Tuple[Optional["deepl.Translator"], Optional[str]]:
+    if deepl is None:
+        return None, "Biblioteca DeepL (deepl) nao instalada."
+    auth_key = os.environ.get("DEEPL_API_KEY") or os.environ.get("DEEPL_AUTH_KEY")
+    if not auth_key:
+        return None, "DEEPL_API_KEY nao configurada."
+    try:
+        return deepl.Translator(auth_key), None
+    except Exception as exc:
+        return None, f"Falha ao inicializar DeepL: {exc}"
+
+
+def get_translation_status() -> Dict[str, object]:
+    translator, err = _get_deepl_translator()
+    if err:
+        return {"online": False, "reason": err}
+    try:
+        usage = translator.get_usage()
+        limit_reached = False
+        if hasattr(usage, "any_limit_reached"):
+            limit_reached = usage.any_limit_reached
+        return {
+            "online": not limit_reached,
+            "reason": "ok" if not limit_reached else "Limite de uso atingido.",
+            "usage": {
+                "character_count": getattr(usage, "character", None).count if hasattr(usage, "character") else None,
+                "character_limit": getattr(usage, "character", None).limit if hasattr(usage, "character") else None,
+                "any_limit_reached": limit_reached,
+            },
+        }
+    except Exception as exc:
+        return {"online": False, "reason": f"Falha ao consultar DeepL: {exc}"}
+
+
+def get_translation_languages(kind: str = "target") -> Dict[str, object]:
+    translator, err = _get_deepl_translator()
+    if err:
+        return {"ok": False, "error": err}
+    try:
+        if kind == "source":
+            langs = translator.get_source_languages()
+        else:
+            langs = translator.get_target_languages()
+        payload = [{"code": lang.code, "name": lang.name} for lang in langs]
+        payload.sort(key=lambda item: item["name"])
+        return {"ok": True, "languages": payload}
+    except Exception as exc:
+        return {"ok": False, "error": f"Falha ao listar idiomas: {exc}"}
+
+
+def _load_locale(lang: str) -> Dict[str, Dict[str, str]]:
+    LOCALE_DIR.mkdir(parents=True, exist_ok=True)
+    locale_path = LOCALE_DIR / f"{lang}.json"
+    if not locale_path.exists():
+        return {}
+    try:
+        return json.loads(locale_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_locale(lang: str, data: Dict[str, Dict[str, str]]) -> None:
+    LOCALE_DIR.mkdir(parents=True, exist_ok=True)
+    locale_path = LOCALE_DIR / f"{lang}.json"
+    locale_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def load_locale_map(lang: Optional[str]) -> Dict[str, Dict[str, str]]:
+    if not lang:
+        return {}
+    return _load_locale(lang)
+
+
+def _extract_item_fields(item: Dict[str, object]) -> Dict[str, str]:
+    system = item.get("system", {}) if isinstance(item.get("system"), dict) else {}
+    description = ""
+    description_data = system.get("description")
+    if isinstance(description_data, dict):
+        description = description_data.get("value", "") or ""
+    fields = {
+        "name": item.get("name", "") or "",
+        "description": description,
+    }
+    if item.get("type") == "spell":
+        fields.update({
+            "requirements": system.get("requirements", "") or "",
+            "target": (system.get("target", {}) or {}).get("value", "") if isinstance(system.get("target"), dict) else "",
+            "range": (system.get("range", {}) or {}).get("value", "") if isinstance(system.get("range"), dict) else "",
+            "area": (system.get("area", {}) or {}).get("value", "") if isinstance(system.get("area"), dict) else "",
+            "time": (system.get("time", {}) or {}).get("value", "") if isinstance(system.get("time"), dict) else "",
+            "duration": (system.get("duration", {}) or {}).get("value", "") if isinstance(system.get("duration"), dict) else "",
+            "cost": (system.get("cost", {}) or {}).get("value", "") if isinstance(system.get("cost"), dict) else "",
+        })
+    return fields
+
+
+def _strip_html_and_ids(text: str) -> Tuple[str, Dict[str, str]]:
+    if not text:
+        return "", {}
+    placeholders: Dict[str, str] = {}
+
+    def _stash(match):
+        key = f"__UUID_{len(placeholders)}__"
+        placeholders[key] = match.group(0)
+        return key
+
+    text = re.sub(r"@UUID\[[^\]]+\]\{[^}]+\}", _stash, text)
+    text = re.sub(r"@Compendium\[[^\]]+\]\{[^}]+\}", _stash, text)
+    text = re.sub(r"<\s*hr\s*/?>", "\n---\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<\s*br\s*/?>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<\s*/?p\s*>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n\n", text)
+    return text.strip(), placeholders
+
+
+def _restore_html(text: str, placeholders: Dict[str, str]) -> str:
+    if not text:
+        return ""
+    text = text.replace("\n---\n", "\n\n<hr />\n\n")
+    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
+    html_blocks = []
+    for paragraph in paragraphs:
+        paragraph = paragraph.replace("\n", "<br />")
+        html_blocks.append(f"<p>{paragraph}</p>")
+    html_text = "\n".join(html_blocks) if html_blocks else text
+    for key, value in placeholders.items():
+        html_text = html_text.replace(key, value)
+    return html_text
+
+
+def translate_items(json_path: Path, target_lang: str, source_lang: Optional[str] = None) -> Dict[str, object]:
+    translator, err = _get_deepl_translator()
+    if err:
+        return {"ok": False, "error": err}
+
+    data = json.loads(json_path.read_text(encoding="utf-8"))
+    items = data.get("items", [])
+    items_with_id = [item for item in items if item.get("_id") or item.get("id")]
+
+    locale_data = _load_locale(target_lang)
+    translated_items = 0
+    skipped_items = 0
+    fields_translated = 0
+
+    for item in items_with_id:
+        item_id = item.get("_id") or item.get("id")
+        if not item_id:
+            continue
+        fields = _extract_item_fields(item)
+        entry = locale_data.get(item_id, {})
+
+        missing_fields = {
+            key: value
+            for key, value in fields.items()
+            if value and not entry.get(key)
+        }
+
+        if not missing_fields:
+            skipped_items += 1
+            continue
+
+        for field, text in missing_fields.items():
+            try:
+                if field == "description":
+                    cleaned_text, placeholders = _strip_html_and_ids(text)
+                    if not cleaned_text:
+                        continue
+                    result = translator.translate_text(
+                        cleaned_text,
+                        target_lang=target_lang,
+                        source_lang=source_lang,
+                    )
+                    entry[field] = _restore_html(result.text, placeholders)
+                else:
+                    result = translator.translate_text(
+                        text,
+                        target_lang=target_lang,
+                        source_lang=source_lang,
+                    )
+                    entry[field] = result.text
+                fields_translated += 1
+            except Exception as exc:
+                entry[field] = entry.get(field, "")
+                entry["_error"] = str(exc)
+
+        locale_data[item_id] = entry
+        translated_items += 1
+
+    _save_locale(target_lang, locale_data)
+
+    return {
+        "ok": True,
+        "items_total": len(items_with_id),
+        "items_translated": translated_items,
+        "items_skipped": skipped_items,
+        "fields_translated": fields_translated,
+        "locale_path": str((LOCALE_DIR / f"{target_lang}.json").resolve()),
+    }
+
+
+def _resolve_json_path(raw_path: str) -> Optional[Path]:
+    if not raw_path:
+        return None
+    candidate = Path(raw_path)
+    if not candidate.exists():
+        return None
+    if candidate.is_dir() or candidate.suffix.lower() != ".json":
+        return None
+    try:
+        candidate.resolve().relative_to(Path(".").resolve())
+    except Exception:
+        return None
+    return candidate
 
 # ==============================
 # CHARACTER ANALYZER
@@ -320,7 +561,7 @@ class CharacterAnalyzer:
     def get_items_by_type(self, item_type):
         return [item for item in self.data.get("items", []) if item.get("type") == item_type]
 
-    def get_feats_by_category(self):
+    def get_feats_by_category(self, locale_map: Optional[Dict[str, Dict[str, str]]] = None):
         feats = {
             "ancestry": [],
             "class": [],
@@ -332,8 +573,12 @@ class CharacterAnalyzer:
             if item.get("type") == "feat":
                 category = item.get("system", {}).get("category", "general")
                 if category in feats:
+                    item_id = item.get("_id") or item.get("id")
+                    localized_name = ""
+                    if locale_map and item_id:
+                        localized_name = locale_map.get(item_id, {}).get("name", "") or ""
                     feat_info = {
-                        "name": item.get("name", ""),
+                        "name": localized_name or item.get("name", ""),
                         "level": item.get("system", {}).get("level", {}).get("value", 0),
                     }
                     feats[category].append(feat_info)
@@ -489,7 +734,7 @@ class SectionFlags:
     spells_notes: bool = True
 
 
-def generate_html(analyzer, output_title, sections: SectionFlags):
+def generate_html(analyzer, output_title, sections: SectionFlags, locale_map: Optional[Dict[str, Dict[str, str]]] = None):
     calculated = analyzer.calculate_all()
     info = analyzer.get_character_info()
     system = analyzer.data.get("system", {})
@@ -509,7 +754,8 @@ def generate_html(analyzer, output_title, sections: SectionFlags):
     perception = calculated["perception"]
     attacks = calculated["attacks"]
     skills = calculated["skills"]
-    feats = analyzer.get_feats_by_category()
+    locale_map = locale_map or {}
+    feats = analyzer.get_feats_by_category(locale_map)
 
     ability_names = {
         "str": "Forca", "dex": "Destreza", "con": "Constituicao",
@@ -621,13 +867,24 @@ def generate_html(analyzer, output_title, sections: SectionFlags):
         if formatted:
             resource_rows.append([label, formatted])
 
+    def get_locale_entry(item):
+        item_id = item.get("_id") or item.get("id")
+        if not item_id:
+            return {}
+        return locale_map.get(item_id, {})
+
+    def localize_field(item, field, fallback=""):
+        entry = get_locale_entry(item)
+        return entry.get(field) or fallback
+
     def list_items(items, max_items=20, item_formatter=None):
         if not items:
             return ""
         seen = set()
         lis = []
         for item in items[:max_items]:
-            item_name = clean_text(item.get("name", ""))
+            original_name = item.get("name", "")
+            item_name = clean_text(localize_field(item, "name", original_name))
             if not item_name or item_name in seen:
                 continue
             seen.add(item_name)
@@ -700,7 +957,8 @@ def generate_html(analyzer, output_title, sections: SectionFlags):
         weapon_profs = attacks.get("weapon_proficiencies", {})
         rows = []
         for item in weapons:
-            item_name = clean_text(item.get("name", ""))
+            original_name = item.get("name", "")
+            item_name = clean_text(localize_field(item, "name", original_name))
             system_item = item.get("system", {})
             traits = system_item.get("traits", {}).get("value", []) or []
             traits = [clean_text(t) for t in traits if clean_text(t)]
@@ -785,24 +1043,24 @@ def generate_html(analyzer, output_title, sections: SectionFlags):
         blocks = []
         for backpack in backpacks:
             pack_id = backpack.get("_id")
-            pack_name = clean_text(backpack.get("name", "Mochila"))
+            pack_name = clean_text(localize_field(backpack, "name", backpack.get("name", "Mochila")))
             contents = items_by_container.get(pack_id, [])
             contents_list = list_items(contents, max_items=50)
             block = f"<div class='card'><h3>{h(pack_name)}</h3><ul>{contents_list}</ul></div>"
             blocks.append(block)
         return "".join(blocks)
 
-    def format_spell_details(item):
+    def format_spell_details(item, locale_entry):
         system_item = item.get("system")
         if not isinstance(system_item, dict):
             system_item = {}
         level = get_nested_value(system_item, "level", "value", default="")
-        time = get_nested_value(system_item, "time", "value", default="")
-        rng = get_nested_value(system_item, "range", "value", default="")
-        duration = get_nested_value(system_item, "duration", "value", default="")
-        target = get_nested_value(system_item, "target", "value", default="")
-        area = get_nested_value(system_item, "area", "value", default="")
-        requirements = system_item.get("requirements") or ""
+        time = locale_entry.get("time") or get_nested_value(system_item, "time", "value", default="")
+        rng = locale_entry.get("range") or get_nested_value(system_item, "range", "value", default="")
+        duration = locale_entry.get("duration") or get_nested_value(system_item, "duration", "value", default="")
+        target = locale_entry.get("target") or get_nested_value(system_item, "target", "value", default="")
+        area = locale_entry.get("area") or get_nested_value(system_item, "area", "value", default="")
+        requirements = locale_entry.get("requirements") or system_item.get("requirements") or ""
         defense = system_item.get("defense") or {}
         defense_text = ""
         if isinstance(defense, dict):
@@ -836,11 +1094,11 @@ def generate_html(analyzer, output_title, sections: SectionFlags):
             parts.append(f"tracos: {trait_text}")
         return " — ".join(parts)
 
-    def format_spell_description(item):
+    def format_spell_description(item, locale_entry):
         system_item = item.get("system")
         if not isinstance(system_item, dict):
             system_item = {}
-        description = get_nested_value(system_item, "description", "value", default="")
+        description = locale_entry.get("description") or get_nested_value(system_item, "description", "value", default="")
         cleaned = clean_description(description)
         return cleaned
 
@@ -869,9 +1127,10 @@ def generate_html(analyzer, output_title, sections: SectionFlags):
             entry_spells = spells_by_entry.get(entry_id, [])
             lis = ""
             for spell in entry_spells:
-                name = clean_text(spell.get("name", ""))
-                details = format_spell_details(spell)
-                description = format_spell_description(spell)
+                locale_entry = get_locale_entry(spell)
+                name = clean_text(locale_entry.get("name") or spell.get("name", ""))
+                details = format_spell_details(spell, locale_entry)
+                description = format_spell_description(spell, locale_entry)
                 description_html = html.escape(description).replace("\n", "<br>") if description else ""
                 lis += f"<li><div class='spell-name'>{h(name)}</div>"
                 if details:
@@ -1551,7 +1810,7 @@ def normalize_sections(sections: SectionFlags) -> SectionFlags:
     return sections
 
 
-def run_generate(json_file: Path, sections: SectionFlags) -> bool:
+def run_generate(json_file: Path, sections: SectionFlags, locale_map: Optional[Dict[str, Dict[str, str]]] = None) -> bool:
     if not json_file.exists():
         print(f"Erro: Arquivo '{json_file}' nao encontrado.")
         return False
@@ -1571,7 +1830,7 @@ def run_generate(json_file: Path, sections: SectionFlags) -> bool:
     html_path = output_dir / f"{base_name}_ficha.html"
     pdf_path = output_dir / f"{base_name}_ficha.pdf"
 
-    html_out = generate_html(analyzer, f"Ficha {character_info['name']}", sections)
+    html_out = generate_html(analyzer, f"Ficha {character_info['name']}", sections, locale_map)
     html_path.write_text(html_out, encoding="utf-8")
 
     print(f"HTML gerado: {html_path}")
@@ -1592,7 +1851,12 @@ def run_generate(json_file: Path, sections: SectionFlags) -> bool:
         return False
 
 
-def run_preview(json_file: Path, sections: SectionFlags) -> Path:
+def run_preview(
+    json_file: Path,
+    sections: SectionFlags,
+    locale_map: Optional[Dict[str, Dict[str, str]]] = None,
+    render_lang: Optional[str] = None,
+) -> Path:
     if not json_file.exists():
         raise FileNotFoundError(f"Arquivo '{json_file}' nao encontrado.")
     data = json.loads(json_file.read_text(encoding="utf-8"))
@@ -1606,7 +1870,7 @@ def run_preview(json_file: Path, sections: SectionFlags) -> Path:
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     safe_name = json_file.stem.replace(" ", "_")
     html_path = temp_dir / f"preview_{safe_name}_{timestamp}_temp.html"
-    html_out = generate_html(analyzer, f"Ficha {character_info['name']}", sections)
+    html_out = generate_html(analyzer, f"Ficha {character_info['name']}", sections, locale_map)
     floating_button = """
 <div class="preview-json" id="previewJson">JSON: __JSON_LABEL__</div>
 <a href="#" class="floating-generate" id="floatingGenerate">Gerar ficha</a>
@@ -1616,7 +1880,7 @@ def run_preview(json_file: Path, sections: SectionFlags) -> Path:
     fetch('/api/generate', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({json_path: '__JSON_PATH__', sections: __SECTIONS__})
+      body: JSON.stringify({json_path: '__JSON_PATH__', sections: __SECTIONS__, render_lang: __RENDER_LANG__})
     }).then(() => alert('Ficha gerada.')).catch(() => alert('Falha ao gerar ficha.'));
   });
 </script>
@@ -1624,6 +1888,7 @@ def run_preview(json_file: Path, sections: SectionFlags) -> Path:
     floating_button = floating_button.replace("__JSON_PATH__", str(json_file).replace("\\", "\\\\"))
     floating_button = floating_button.replace("__JSON_LABEL__", html.escape(str(json_file)))
     floating_button = floating_button.replace("__SECTIONS__", json.dumps(sections_to_config(sections)["sections"]))
+    floating_button = floating_button.replace("__RENDER_LANG__", json.dumps(render_lang or ""))
     html_out = html_out.replace("</body>", f"{floating_button}</body>")
     html_out = html_out.replace(
         "</style>",
@@ -1671,6 +1936,8 @@ def main():
     parser.add_argument("--json", dest="json_flag", help="Arquivo JSON do personagem (usando --gui)")
     parser.add_argument("--web-ui", action="store_true", help="Abrir interface web local")
     args = parser.parse_args()
+
+    load_env_file()
 
     output_dir = Path("output")
     config_path = output_dir / "config.json"
@@ -1723,6 +1990,16 @@ def main():
                     return self._send_json({"jsons": jsons})
                 if parsed.path == "/api/config":
                     return self._send_json(load_config(config_path))
+                if parsed.path == "/api/translation/status":
+                    return self._send_json(get_translation_status())
+                if parsed.path == "/api/translation/languages":
+                    query = parse_qs(parsed.query or "")
+                    kind = (query.get("type", ["target"])[0] or "target").lower()
+                    if kind not in ("target", "source"):
+                        kind = "target"
+                    result = get_translation_languages(kind)
+                    status = 200 if result.get("ok") else 400
+                    return self._send_json(result, status=status)
                 self.send_error(404)
 
             def do_POST(self):
@@ -1738,11 +2015,22 @@ def main():
                     sections = SectionFlags(**data.get("sections", {}))
                     sections = normalize_sections(sections)
                     json_path = data.get("json_path", "")
+                    render_lang = (data.get("render_lang") or "").strip().upper()
                     if not json_path:
                         return self._send_json({"error": "json_path required"}, status=400)
-                    ok = run_generate(Path(json_path), sections)
+                    resolved = _resolve_json_path(json_path)
+                    if not resolved:
+                        return self._send_json({"error": "json_path invalid"}, status=400)
+                    locale_map = load_locale_map(render_lang)
+                    if render_lang:
+                        translate_result = translate_items(resolved, render_lang, None)
+                        if not translate_result.get("ok"):
+                            return self._send_json({"error": translate_result.get("error", "translate failed")}, status=400)
+                        locale_map = load_locale_map(render_lang)
+                    ok = run_generate(resolved, sections, locale_map)
                     config_update = sections_to_config(sections)
-                    config_update["last_json"] = json_path
+                    config_update["last_json"] = str(resolved)
+                    config_update["last_render_lang"] = render_lang
                     save_config(config_path, config_update)
                     return self._send_json({"ok": ok})
                 if parsed.path == "/api/preview":
@@ -1750,15 +2038,26 @@ def main():
                     sections = SectionFlags(**data.get("sections", {}))
                     sections = normalize_sections(sections)
                     json_path = data.get("json_path", "")
+                    render_lang = (data.get("render_lang") or "").strip().upper()
                     if not json_path:
                         return self._send_json({"error": "json_path required"}, status=400)
+                    resolved = _resolve_json_path(json_path)
+                    if not resolved:
+                        return self._send_json({"error": "json_path invalid"}, status=400)
+                    locale_map = load_locale_map(render_lang)
+                    if render_lang:
+                        translate_result = translate_items(resolved, render_lang, None)
+                        if not translate_result.get("ok"):
+                            return self._send_json({"error": translate_result.get("error", "translate failed")}, status=400)
+                        locale_map = load_locale_map(render_lang)
                     try:
-                        preview_path = run_preview(Path(json_path), sections)
+                        preview_path = run_preview(resolved, sections, locale_map, render_lang)
                     except Exception as exc:
                         return self._send_json({"error": str(exc)}, status=400)
                     config_update = sections_to_config(sections)
-                    config_update["last_json"] = json_path
+                    config_update["last_json"] = str(resolved)
                     config_update["last_preview"] = str(preview_path)
+                    config_update["last_render_lang"] = render_lang
                     save_config(config_path, config_update)
                     return self._send_json({"ok": True})
                 if parsed.path == "/api/upload":
@@ -1784,6 +2083,18 @@ def main():
                     if upload_path:
                         return self._send_json({"path": str(upload_path)})
                     return self._send_json({"error": "upload failed"}, status=400)
+                if parsed.path == "/api/translate":
+                    data = json.loads(body.decode("utf-8"))
+                    json_path = _resolve_json_path(data.get("json_path", ""))
+                    if not json_path:
+                        return self._send_json({"error": "json_path invalid"}, status=400)
+                    target_lang = (data.get("target_lang") or "").strip().upper()
+                    if not target_lang:
+                        return self._send_json({"error": "target_lang required"}, status=400)
+                    source_lang = (data.get("source_lang") or "").strip().upper() or None
+                    result = translate_items(json_path, target_lang, source_lang)
+                    status = 200 if result.get("ok") else 400
+                    return self._send_json(result, status=status)
                 self.send_error(404)
 
         server = ThreadingHTTPServer(("127.0.0.1", 0), UIHandler)

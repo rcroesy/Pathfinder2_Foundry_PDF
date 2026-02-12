@@ -55,12 +55,126 @@ const dropzone = document.getElementById("dropzone");
 const fileInput = document.getElementById("fileInput");
 const sectionsContainer = document.getElementById("sections");
 const toast = document.getElementById("toast");
+const translateBtn = document.getElementById("translateBtn");
+const targetLangInput = document.getElementById("targetLang");
+const sourceLangInput = document.getElementById("sourceLang");
+const translationStatusEl = document.getElementById("translationStatus");
+const translationSummaryEl = document.getElementById("translationSummary");
+const targetLangList = document.getElementById("targetLangList");
+const sourceLangList = document.getElementById("sourceLangList");
+const renderLangInput = document.getElementById("renderLang");
+const renderLangList = document.getElementById("renderLangList");
+let isTranslating = false;
 
 function showToast(text, success = true) {
   toast.textContent = text;
   toast.style.background = success ? "#1f3f33" : "#8b1e1e";
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+function setTranslationStatus(status) {
+  if (!translationStatusEl) return;
+  translationStatusEl.classList.remove("online", "offline");
+  if (!status) {
+    translationStatusEl.textContent = "Indisponivel";
+    translationStatusEl.classList.add("offline");
+    return;
+  }
+  if (status.online) {
+    translationStatusEl.textContent = "Online";
+    translationStatusEl.classList.add("online");
+  } else {
+    translationStatusEl.textContent = status.reason || "Offline";
+    translationStatusEl.classList.add("offline");
+  }
+}
+
+async function refreshTranslationStatus() {
+  if (!translationStatusEl) return;
+  try {
+    const res = await fetch("/api/translation/status");
+    if (!res.ok) throw new Error("status");
+    const data = await res.json();
+    setTranslationStatus(data);
+    return data;
+  } catch (err) {
+    setTranslationStatus({ online: false, reason: "Falha ao consultar" });
+    return { online: false, reason: "Falha ao consultar" };
+  }
+}
+
+function fillLanguageDatalist(listEl, languages) {
+  if (!listEl) return;
+  listEl.innerHTML = "";
+  languages.forEach((lang) => {
+    const option = document.createElement("option");
+    option.value = lang.code;
+    option.textContent = `${lang.name} (${lang.code})`;
+    listEl.appendChild(option);
+  });
+}
+
+async function loadTranslationLanguages() {
+  try {
+    const [targetRes, sourceRes] = await Promise.all([
+      fetch("/api/translation/languages?type=target"),
+      fetch("/api/translation/languages?type=source"),
+    ]);
+    if (targetRes.ok) {
+      const data = await targetRes.json();
+      if (data.ok && Array.isArray(data.languages)) {
+        fillLanguageDatalist(targetLangList, data.languages);
+        fillLanguageDatalist(renderLangList, data.languages);
+      }
+    }
+    if (sourceRes.ok) {
+      const data = await sourceRes.json();
+      if (data.ok && Array.isArray(data.languages)) {
+        fillLanguageDatalist(sourceLangList, data.languages);
+      }
+    }
+  } catch (err) {
+    // ignore
+  }
+}
+
+function getRenderLang() {
+  return (renderLangInput?.value || "").trim().toUpperCase();
+}
+
+function setButtonLoading(button, loading) {
+  if (!button) return;
+  if (loading) {
+    button.classList.add("loading");
+    button.disabled = true;
+  } else {
+    button.classList.remove("loading");
+    button.disabled = false;
+  }
+}
+
+async function ensureTranslationsIfNeeded(renderLang) {
+  if (!renderLang) return { ok: true, skipped: true };
+  const status = await refreshTranslationStatus();
+  if (!status.online) {
+    return { ok: false, error: status.reason || "DeepL indisponivel." };
+  }
+  const payload = {
+    json_path: selectedJson,
+    target_lang: renderLang,
+    source_lang: null,
+  };
+  const res = await fetch("/api/translate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    return { ok: false, error: data.error || "Falha ao traduzir." };
+  }
+  return { ok: true, data };
 }
 
 function getDefaultConfig() {
@@ -187,6 +301,9 @@ async function loadConfig() {
       if (data.last_json) {
         selectedJson = data.last_json;
         selectedJsonEl.textContent = selectedJson;
+      }
+      if (data.last_render_lang && renderLangInput) {
+        renderLangInput.value = data.last_render_lang;
       }
       return;
     }
@@ -326,9 +443,23 @@ generateBtn.addEventListener("click", async () => {
     showToast("Selecione um JSON antes de gerar.", false);
     return;
   }
+  const renderLang = getRenderLang();
+  setButtonLoading(generateBtn, true);
+  setButtonLoading(previewBtn, true);
+  if (renderLang) {
+    showToast("Traduzindo itens...", true);
+    const translation = await ensureTranslationsIfNeeded(renderLang);
+    if (!translation.ok) {
+      showToast(translation.error || "Falha ao traduzir.", false);
+      setButtonLoading(generateBtn, false);
+      setButtonLoading(previewBtn, false);
+      return;
+    }
+  }
   const payload = {
     json_path: selectedJson,
     sections: config.sections,
+    render_lang: renderLang,
   };
   const res = await fetch("/api/generate", {
     method: "POST",
@@ -340,6 +471,8 @@ generateBtn.addEventListener("click", async () => {
   } else {
     showToast("Falha ao gerar ficha.", false);
   }
+  setButtonLoading(generateBtn, false);
+  setButtonLoading(previewBtn, false);
 });
 
 previewBtn.addEventListener("click", async () => {
@@ -347,9 +480,23 @@ previewBtn.addEventListener("click", async () => {
     showToast("Selecione um JSON antes da previa.", false);
     return;
   }
+  const renderLang = getRenderLang();
+  setButtonLoading(previewBtn, true);
+  setButtonLoading(generateBtn, true);
+  if (renderLang) {
+    showToast("Traduzindo itens...", true);
+    const translation = await ensureTranslationsIfNeeded(renderLang);
+    if (!translation.ok) {
+      showToast(translation.error || "Falha ao traduzir.", false);
+      setButtonLoading(previewBtn, false);
+      setButtonLoading(generateBtn, false);
+      return;
+    }
+  }
   const payload = {
     json_path: selectedJson,
     sections: config.sections,
+    render_lang: renderLang,
   };
   const res = await fetch("/api/preview", {
     method: "POST",
@@ -362,12 +509,71 @@ previewBtn.addEventListener("click", async () => {
   } else {
     showToast("Falha ao gerar previa.", false);
   }
+  setButtonLoading(previewBtn, false);
+  setButtonLoading(generateBtn, false);
 });
+
+if (translateBtn) {
+  translateBtn.addEventListener("click", async () => {
+    if (isTranslating) return;
+    if (!selectedJson) {
+      showToast("Selecione um JSON antes de traduzir.", false);
+      return;
+    }
+    const targetLang = (targetLangInput?.value || "").trim().toUpperCase();
+    const sourceLang = (sourceLangInput?.value || "").trim().toUpperCase();
+    if (!targetLang) {
+      showToast("Informe o idioma destino.", false);
+      return;
+    }
+    isTranslating = true;
+    translateBtn.classList.add("loading");
+    translateBtn.disabled = true;
+    const status = await refreshTranslationStatus();
+    if (!status.online) {
+      showToast(status.reason || "DeepL indisponivel.", false);
+      translateBtn.classList.remove("loading");
+      translateBtn.disabled = false;
+      isTranslating = false;
+      return;
+    }
+    const payload = {
+      json_path: selectedJson,
+      target_lang: targetLang,
+      source_lang: sourceLang || null,
+    };
+    try {
+      const res = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        translationSummaryEl.textContent =
+          `Total: ${data.items_total} | Traduzidas: ${data.items_translated} ` +
+          `| Puladas: ${data.items_skipped} | Campos: ${data.fields_translated}`;
+        showToast("Traducoes finalizadas.");
+      } else {
+        showToast(data.error || "Falha ao traduzir.", false);
+      }
+    } catch (err) {
+      showToast("Falha ao traduzir.", false);
+    } finally {
+      translateBtn.classList.remove("loading");
+      translateBtn.disabled = false;
+      isTranslating = false;
+      await refreshTranslationStatus();
+    }
+  });
+}
 
 async function init() {
   await loadConfig();
   renderSections();
   await loadJsonList();
+  await refreshTranslationStatus();
+  await loadTranslationLanguages();
 }
 
 init();

@@ -1,0 +1,263 @@
+{
+  "ByNBUxLLD4sXPO8y": {
+    "name": "Trauma torturante",
+    "description": "<p>Com seu feitiço, o amor sádico de Kemnebi, você fica em estado de letargia, sem deixar sinais externos da imensa dor que você causou. O envelhecimento causa danos equivalentes a 1d4 + sua modificação de feitiço com um Foco básico. Além disso, o envelhecimento também é @UUID[Compendium.p 2e.condi ioni ems.I em.HL2l2VRSaQHu9lUw]{Fa igued} até que ele seja o seu próximo alvo. C ea u es tem falta de órgãos internos e é afetado pelo seu feitiço. Aumentado (+1) O dano contundente aumenta em 1d4.</p>",
+    "target": "1 ser vivo",
+    "range": "9 metros",
+    "time": "2"
+  },
+  "ovRetTIx08yS49pD": {
+    "name": "Pasmar",
+    "description": "<p>Você empurra a mente dele e o atordoa com um choque mental. O choque causa 1d6 de dano mental, com uma jogada de Vontade básica. Se ele falhar na jogada, também fica @UUID[Compendium.p 2e.condi ioni ems.I em.d CMdR4wnpbYNTix]{S unned 1}.</p>\n<p>Aumentado (+2) O dano aumenta em 1d6.</p>",
+    "target": "1 criatura",
+    "range": "18 metros",
+    "time": "2"
+  },
+  "sv6ajKZ4NUUpHenN": {
+    "name": "Leia Aura",
+    "description": "<p>Concentre-se no objeto mágico, abrindo sua mente para as possibilidades mágicas. Quando a conjuração estiver completa, você saberá que ele é mágico. Qualquer pessoa que você aconselhar sobre o objeto ganha um bônus de +2 em chance @UUID[Compendium.p 2e.ac ionsp 2e.I em.eReSHVEPCsdkSL4G]{Identificação Mágica} no objeto. Se o objeto for ilusório, você descobre que ele só existe se a resistência dele for menor do que a resistência de você ler um feitiço.<br />@UUID[Compendium.p 2e.spell-e ec s.I em.J6OhRNSN23KzOPRL]{Efeito do Feitiço: Ler Ativar}Aumentado (3 d) Você pode ativar até 10 objetos. Aumentado (6 h) Você pode ativar qualquer número de objetos.</p>",
+    "target": "1 objeto",
+    "range": "9 metros",
+    "time": "1 minuto"
+  },
+  "Fm2aepvEX7yPebqz": {
+    "name": "Lave a sua sorte",
+    "description": "<p>Algumas ações dele realmente limpam você de todas as influências, malignas ou benignas, enquanto ele afirma simplesmente limpar sua mente de obsessões sobre sorte e destino. Você ajusta seus hábitos, muda a posição da sua corrente, usa um símbolo religioso, ou faz alguma ação inofensiva e pessoalmente significativa para lavar a má sorte.<br />Durante a duração do feitiço, ao fazer um teste, você pode cancelar o efeito do azar, como de costume, quando o efeito do azar e o efeito do azar se aplicam ao mesmo teste. Ao cancelar o efeito do azar, o feitiço termina e você fica temporariamente imune ao azar por 10 minutos.<br />@UUID[Compendium.p 2e.spell-e ec s.I em.npFFTAxN44WW GnM]{Feitiço: Lavagem da Sorte}</p>",
+    "time": "2",
+    "duration": "1 minuto"
+  },
+  "4H22NtjBSsuTIVGk": {
+    "name": "Mão Telecinética",
+    "description": "<p>Você pode usar uma mão mágica invisível, como um fantasma, para agarrar um objeto e levantá-lo lentamente até 20 cm em qualquer direção. Ao sustentar o feitiço, você pode mover o objeto mais 20 cm. Se o objeto estiver no ar quando o feitiço terminar, ele cairá.</p>\n<p>Intensificado (3 d) Você pode mover um objeto não finalizado com um Volume 1 a menos.<br />Aumentado (5 h) O alcance aumenta para 60 pés, e você pode mover um objeto não finalizado com um Volume de 1 a menos. Aumentado (7 h) O alcance aumenta para 60 pés, e você pode mover um objeto não finalizado com um Volume de 2 a menos.</p>",
+    "target": "1 objeto leve não supervisionado A granel ou menos",
+    "range": "9 metros",
+    "time": "2"
+  },
+  "h6ZjppImdqVCjDyL": {
+    "name": "Prestidigitação",
+    "description": "<p>A magia simples faz o que você deseja. Você pode usar magia simples enquanto mantiver o feitiço. Cada vez que mantiver o feitiço, você pode escolher uma das opções. Cozinhar: Cozinhe, aqueça ou refogue 1 quilo de material não inflamável. Derreter: Derreta lentamente um objeto não inflamável leve com menos de 1 quilo no chão.Criar Objeto: crie um objeto insignificante, feito de substância mágica congelada. O objeto parece frio e artificial e é extremamente ágil — pode ser usado como ferramenta, arma ou foco para um feitiço. Limpar Objeto: limpe e remova a sujeira de um objeto, tornando-o leve. Você pode concentrar um objeto com 1 volume em 10 metros de concentração, e um objeto grande em 1 minuto por volume. A digestão não pode causar danos ou condições adversas. Qualquer mudança real em um objeto (além do que é mencionado acima) dura apenas enquanto você mantiver o feitiço.</p>",
+    "target": "1 objeto (apenas cozinhar, levantar ou arrumar)",
+    "range": "3 metros",
+    "time": "2"
+  },
+  "uAZJmkZrCoMc3uNT": {
+    "name": "Parafuso de fase",
+    "description": "<p>Você aponta sua arma e projeta uma bola de energia mágica que entra e sai de fase até atingir o alvo. Faça um teste de feitiço contra a CA do alvo; se o alvo tiver algum bônus de circunstância na CA (como um escudo ou armadura), reduza o bônus em 2 do seu teste. Em caso de sucesso, você causa [[/ 1d4[dano]]] de dano mais sua habilidade de conjuração. Em caso de sucesso crítico, o alvo recebe o dobro do dano. Aumentado (+1) O dano da bola aumenta em [[/ 1d4]]{1d4}.</p>",
+    "target": "1 criatura",
+    "range": "9 metros",
+    "time": "2"
+  },
+  "ZBP8WCDnpXQkV0Cf": {
+    "name": "Comer Fogo",
+    "description": "<p>Você causaria dano. Você consome e ingiere, tornando-o menos prejudicial para você. Você ganha resistência 5 ao dano até o fim do efeito. Durante o tempo restante do efeito, você pode usar a ação Belch Smoke. O feitiço termina se você estiver @UUID[Compendium.p 2e.condi ioni ems.I em. BnFDH2MTzgFijK ]{Inconsciente}, inspirar ou expirar (isso inclui falar).<br />@UUID[Compendium.p 2e.spell-e ec s.I em.BG 44XBG D4zOJBd]{Efeito do Feitiço: Ea Fi e} Belch Smoke 1 Você exala o que resta da fumaça, encerrando o feitiço e criando uma nuvem de fumaça em um @Templa e[bu s |dis ance:5] dentro de 20 ee . Todos os objetos dentro da nuvem de fumaça ficam @UUID[Compendium.p 2e.condi ioni ems.I em.DmAIPqOBomZ7H95W]{Ocultos}, e todos os objetos ficam ocultos para eles. A fumaça dura 1 minuto até ser dissipada por um vento forte.</p>\n<p>Aumentada (+3) A resistência aumenta em 5.</p>",
+    "time": "reação",
+    "duration": "até o final do seu próximo turno"
+  },
+  "aG9ECUvQ63B6F2Ro": {
+    "name": "Escudo",
+    "description": "<p>Você cria um escudo mágico. Isso conta como usar a ação Erguir um Escudo, dando a você um bônus de +1 em CA até que ele seja destruído, mas não ocupa uma mão para ser usado.<br />Enquanto o feitiço estiver em vigor, você pode usar a ação @UUID[Compendium.p 2e. ea s-s d.I em.jM72TjJ965jocBV8]{Bloqueio de Escudo} com seu escudo mágico. O escudo tem Dureza 5. Você pode usar a ação do feitiço para reduzir o dano de qualquer feitiço ou efeito mágico, mesmo que ele não cause dano físico. Quando você usa o Bloqueio de Escudo, o feitiço termina e você não pode usá-lo novamente por 10 minutos. @UUID[Compendium.p 2e.spell-e ec s.I em.Jemq5UknGdMO7b73]{Efeito do Feitiço: Escudo} @UUID[Compendium.p 2e.spell-effects.I em.QF6RDlCoT kVHRo4]{Efeito: Imunidade ao Escudo} Aumentado (+2) A Dureza do escudo aumenta em 5.</p>",
+    "time": "1",
+    "duration": "até o início do seu próximo turno"
+  },
+  "1Ivli981sLSYLvE4": {
+    "name": "Enfraquecer",
+    "description": "<p>Você o enfraquece, dependendo do seu sucesso crítico. O sucesso é ativado. O sucesso é @UUID[Compendium.p 2e.condi ioni ems.I em.MIRkyAjyBeXi Ma7]{En eebled 1} até que você o enfraqueça novamente.<br />Falha A idade é @UUID[Compendium.p 2e.condi ioni ems.I em.MIRkyAjyBeXi Ma7]{En eebled 2} o 1 minuto.<br />C i ical Falha O tempo é @UUID[Compendium.p 2e.condi ioni ems.I em.MIRkyAjyBeXi Ma7]{En eebled 3} o 1 minuto.</p>",
+    "target": "1 criatura",
+    "range": "9 metros",
+    "time": "2",
+    "duration": "varia"
+  },
+  "87a3mbWMYSee1KAx": {
+    "name": "Confundir",
+    "description": "<p>Você semeia con usão na men e do seu al o, azendo com que suas ações e pensamen os se o nem desajei ados. Sucesso C í ico O al o não é a e ado. Sucesso O al o ica @Compendium[p 2e.condi ioni ems.i3OJZU2nk64D 3xm]{Desajei ado} 1 e @Compendium[p 2e.condi ioni ems.e1XGnhKNSQIm5IXg]{Es upe a o} 1. Falha O al o ica @Compendium[p 2e.condi ioni ems.i3OJZU2nk64D 3xm]{Desajei ado} 2 e @Compendium[p 2e.condi ioni ems.e1XGnhKNSQIm5IXg]{Es upe a o} 2. Falha C í ica O al o ica @Compendium[p 2e.condi ioni ems.i3OJZU2nk64D 3xm]{Desajei ado} 3, @Compendium[p 2e.condi ioni ems.e1XGnhKNSQIm5IXg]{Es upe a o} 3, e @Compendium[p 2e.condi ioni ems.yblD8 OR1J8 DwEQ]{Con uso}. (T adução não o icial - Gods &amp; Magic)</p>",
+    "target": "1 criatura",
+    "range": "9 metros",
+    "time": "2",
+    "duration": "1 rodada"
+  },
+  "emWs19XOx1iz6aQS": {
+    "name": "Desidratar",
+    "description": "<p>Você pode usar todas as coisas dentro da área, incluindo objetos. Todos os objetos na área causam 1d6 pontos de dano com um Foco básico; objetos com o plano de sucesso resultam em um grau de sucesso adicional. O feitiço termina quando o dano causado pelo efeito termina. Um efeito causado por desidratação causa um dano adicional ao final de cada turno, antes de calcular o dano causado pelo efeito. Eu posso consumir este efeito adicional bebendo um líquido semelhante ao hidratante dentro do alcance (beber normalmente equivale a uma única ação). Sucesso O efeito não causa nenhum efeito adicional.<br />Falha O ceará está @UUID[Compendium.p 2e.condi ioni ems.I em.MIRkyAjyBeXi Ma7]{En eebled 1} até o final do i é nex u n. Falha crítica O ceará está @UUID[Compendium.p 2e.condi ioni ems.I em.MIRkyAjyBeXi Ma7]{En eebled 2} até o fim do próximo turno. Aumento (+2) O dano aumenta em 10 pontos, o bônus aumenta em 5 pontos e o dano causado pelo pêssego aumenta em 3d6.</p>",
+    "range": "9 metros",
+    "area": "",
+    "_error": "text parameter must be a string or an iterable of strings",
+    "time": "2",
+    "duration": "1 minuto"
+  },
+  "O3KR3d0nYHKKHR3I": {
+    "name": "Medo",
+    "description": "<p>Você planeja ea na idade; eu devo empregar uma vontade. Sucesso crítico A idade é incomparável. Sucesso A idade é @UUID[Compendium.p 2e.condi ioni ems.I em.TBSHQspnbcqxsmjL]{F igh ened 1}.<br />Falha A idade é @UUID[Compendium.p 2e.condi ioni ems.I em.TBSHQspnbcqxsmjL]{F igh ened 2}. Falha clínica A idade é @UUID[Compendium.p 2e.condi ioni ems.I em.TBSHQspnbcqxsmjL]{F igh ened 3} e @UUID[Compendium.p 2e.condi ioni ems.I em.sDPxOjQ9kx2RZE8D]{Fleeing} o 1 ound. Heigh ened (3 d) Você pode obter até i e c ea u es.</p>",
+    "target": "1 criatura",
+    "range": "9 metros",
+    "time": "2",
+    "duration": "varia"
+  },
+  "Yvu2WBf4bKMvITqf": {
+    "name": "alegria maliciosa",
+    "description": "<p>Você causa dano crítico contra a defesa do oponente. Você desarma seu inimigo com um sentimento de satisfação quando causa dano crítico. Eles devem empurrar um Will save. Sucesso crítico A causa é inesperada.<br />Sucesso A causa é desacreditada pelo divertimento e recebe uma penalidade de -1 em testes de percepção e Will sa es o 1 ound. @UUID[Compendium.p 2e.spell-e ec s.I em.TjGHxli0edXI6 Ag]{Spell E ec : Schaden eude (Sucesso)}<br />Falha: O efeito é anulado pelo entretenimento e é @UUID[Compendium.p 2e.condi ioni ems.I em.e1XGnhKNSQIm5IXg]{Superado 1} em 1 rodada.<br />C i ical Failu e O c ea u e é los in i s amusemen e é @UUID[Compendium.p 2e.condi ioni ems.I em.e1XGnhKNSQIm5IXg]{S upe ied 2} o 1 ound e @UUID[Compendium.p 2e.condi ioni ems.I em.d CMdR4wnpbYNTix]{S unned 1}.</p>",
+    "target": "o inimigo desencadeador",
+    "range": "9 metros",
+    "time": "reação"
+  },
+  "FbekL0uGi0xNIpoz": {
+    "name": "Eu sou",
+    "description": "<p>Cada cea u e na he a ea fica sonolento e pode adormecer. Um cea u e cai @UUID[Compendium.p 2e.condi ioni ems.I em. BnFDH2MTzgFijK ]{Inconsciente} devido ao seu feitiço não @UUID[Compendium.p 2e.condi ioni ems.I em.j91X7x0XSomq8d60]{P one} solta o que está segurando. Este feitiço não permite que os personagens acordem devido a um teste de Percepção bem-sucedido, limitando sua utilidade em combate. Sucesso crítico O personagem fica inconsciente.<br />Sucesso O alvo recebe uma penalidade de -1 em testes de Percepção durante 1 rodada.<br />Falha crítica O alvo fica inconsciente. Se ainda estiver inconsciente após 1 minuto, acorda automaticamente. Falha crítica O alvo fica inconsciente. Se ainda estiver inconsciente após 1 hora, acorda automaticamente.</p>\n<p>Intensificado (4 h) O personagem fica inconsciente por 1 rodada em uma falha normal e por 1 minuto em uma falha crítica. Todos eles soltam o que estão segurando e não conseguem acordar. Quando o duração termina, o personagem está dormindo normalmente em vez de acordar automaticamente.</p>",
+    "range": "9 metros",
+    "area": "",
+    "_error": "text parameter must be a string or an iterable of strings",
+    "time": "2"
+  },
+  "ACE5JnWDDxCLe2QB": {
+    "name": "Olho Maligno",
+    "description": "<p>Você paga em um baú, com um olhar severo. A idade torna-se @UUID[Compendium.p 2e.condi ioni ems.I em. esd1n5eVhpCSS18]{Enjoado 1} i i ails a Will sa e (o enjoado 2 em um c i ical ailu e). Este valor de condição não pode ser reduzido abaixo de 1 enquanto o feitiço estiver ativo e você puder ver a idade.</p>",
+    "target": "1 criatura",
+    "range": "9 metros",
+    "time": "1",
+    "duration": "1 minuto"
+  },
+  "MRxswcxp4KL85G9R": {
+    "name": "Elfo",
+    "description": "<p>Como um povo antigo, elfos presenciaram enormes mudanças e possuem uma perspectiva única, que só é possível ao testemunhar o arco da história. Após deixarem o mundo em tempos antigos, eles retornaram a uma terra quase irreconhecível e ainda lutam para reivindicar seus lares ancestrais — especialmente aquelas invadidas por demônios terríveis. Para alguns, os elfos são alvo de admiração — graciosos e belos, com imenso talento e conhecimento. Contudo, os próprios elfos dão muito mais importância à sua liberdade pessoal do que a viver segundo estes ideais. ---</p>\n<p>Elfos combinam uma graça extraterrena, intelecto apurado e um charme misterioso de uma forma intensamente atraente para membros de outras ancestralidades. Eles frequentemente são vorazes intelectualmente, embora seus estudos cheguem a níveis de detalhamento que a maioria dos povos de vida curta considera excessivo ou ineficiente. Valorizando gentileza e beleza, elfos sempre se esforçam para melhorar suas maneiras, aparência e cultura.</p>\n<p>Os elfos geralmente são pessoas reservadas, imersos nos segredos de seus bosques e entre seus grupos familiares. Eles são lentos para formar amizades fora de seu povo, mas por uma razão específica: os elfos se sintonizam de forma sutil e profunda ao ambiente e a seus companheiros. Essa sintonia tem um certo componente físico, mas não se restringe apenas a isso. Elfos que vivem entre povos de vida curta costumam desenvolver uma percepção enviesada de sua própria mortalidade, e frequentemente se tornam morosos após observarem o envelhecimento e morte de geração após geração de companheiros. Estes elfos são chamados de Abandonados. Se quiser um personagem que seja mágico, místico e misterioso, você deve jogar com um elfo. Você Pode...</p>\n<p>Cuidadosamente selecionar suas relações com pessoas de vidas mais curtas, seja mantendo uma distância emocional cuidadosa ou resignando-se a viver mais que eles. Adotar interesses especializados ou obscuros com o único propósito de dominá-los. Ter características como cor dos olhos, tom de pele, cabelo ou maneirismos que refletem o ambiente onde você vive. Outros Provavelmente...</p>\n<p>Focam em sua aparência, seja admirando sua graça ou tratando-o como se fosse fisicamente frágil. Pressupõem que você pratica arquearia, conjura magias, combate demônios e é mestre em uma ou mais artes. Preocupam-se que você os despreze em segredo, ou sentem que você é condescendente e indiferente. Descrição Física</p>\n<p>Embora geralmente sejam mais altos que humanos, elfos possuem uma graça frágil, acentuada por traços alongados e orelhas pontudas. Seus olhos são largos e amendoados, com pupilas grandes de cores vibrantes que ocupam toda a área visível de seu olho. Estas pupilas os conferem uma aparência alienígena e uma visão bastante aguçada mesmo em ambientes de pouca luz.</p>\n<p>Elfos gradualmente se adaptam ao ambiente e a seus companheiros, e frequentemente assumem características físicas que reflitam seus arredores. Um elfo que viveu séculos em florestas primitivas, por exemplo, pode exibir cabelos verdejantes e dedos rugosos enquanto um que tenha vivido em um deserto pode ter pele e pupilas douradas. A moda élfica, como os próprios elfos, tende a refletir seus arredores. Elfos vivendo em florestas e outros locais ermos vestem roupas que combinam com o terreno e a flora de seus lares, enquanto aqueles que vivem em cidades tendem a vestir a última moda.</p>\n<p>Elfos alcançam a maturidade física em torno dos 20 anos de idade, embora não sejam considerados completamente maduros emocionalmente por outros elfos até completarem seu primeiro século de vida. Nesse ponto o elfo já terá vivenciado mais experiências, exercido algumas ocupações e vivido mais do que uma geração inteira dos povos de vida curta. Tipicamente, um elfo pode viver cerca de 600 anos.</p>\n<p>Sociedade A cultura élfica é absorta, rica e está em declínio. Sua sociedade atingiu o ápice milênios atrás, muito antes de abandonarem este mundo para escapar de uma grande calamidade. Eles retornaram, mas a reconstrução não é tarefa fácil. Sua paciência e curiosidade intelectual inata faz dos elfos excelentes sábios, filósofos e magos, e suas sociedades são baseadas em seu inerente senso de admiração e vasto conhecimento. A arquitetura élfica exibe uma profunda apreciação da beleza, e as cidades élficas são maravilhosas obras de arte.</p>\n<p>Elfos possuem ideais profundamente arraigados de individualidade, permitindo que cada um deles explore várias ocupações antes de se dedicar à atividade, carreira ou paixão de sua preferência. Elfos nutrem um ressentimento notório contra seus rivais – algo que eles chamam de ilduliel. Às vezes, com o tempo, estas relações antagônicas acabam resultando em amizades.</p>\n<p>Tendência e Religião Elfos são frequentemente emotivos e caprichosos, embora mantenham altos ideais em seus corações. Por isso, muitos são caóticos e bons. Eles preferem divindades que também apreciem a arte e o misticismo. Desna e Shelyn são suas divindades favoritas — a primeira por seu senso de admiração e a última por sua apreciação das artes. Calístria é a mais notória das divindades élficas, já que representa muitos dos ideais tipicamente élficos levados ao extremo. Elfos Aventureiros Muitos elfos se aventuram para encontrar beleza e descobrir coisas novas. Biografias típicas para um elfo incluem batedor, caçador, emissário, estudioso e nobre. Elfos frequentemente se tornam ladinos ou patrulheiros, aproveitando sua grande destreza, ou então alquimistas ou magos, explorando sua curiosidade intelectual. Nomes Cada elfo mantém seu nome pessoal em segredo, conhecido apenas entre sua família. Eles se apresentam para outras pessoas usando um apelido, que podem mudar por causa de eventos da sua vida ou mesmo por simples capricho. Um único elfo pode ser conhecido por vários nomes, criados em diferentes épocas ou regiões. Nomes élficos são compostos de várias sílabas e são feitos para fluírem liricamente — pelo menos na língua élfica. É tão comum que terminem em “-el” ou “-ara” que outras culturas às vezes evitam nomes com essas terminações, para não soarem “élfico demais”.</p>\n<p>Exemplos de Nomes Aerel, Amrunelara, Caladrel, Dardlara, Faunra, Heldalel, Jathal, Lanliss, Oparal, Seldlon, Soumral, Talathel, Tessara, Variel, Yalandlara, Zordlon</p>\n<p>Mecânicas dos Elfos Pontos de Vida 6 Tamanho Médio Velocidade 9 metros Melhoria de Atributos Destreza, Inteligência, Livre Defeito de Atributo Constituição Idiomas Comum, Élfico</p>\n<p>Idiomas Adicionais iguais a seu modificador de Inteligência (se positivo). Escolha dentre Celestial, Dracônico, Gnoll, Gnômico, Goblin, Órquico, Silvestre e quaisquer outros idiomas aos quais você tenha acesso (como os idiomas prevalentes em sua região). Sentido Visão na Penumbra</p>"
+  },
+  "vBSlhtvBLKUUy24Z": {
+    "name": "Elfo das Cavernas",
+    "description": "<p>Você nasceu ou passou muitos anos em túneis subterrâneos ou cavernas onde a luz é escassa. Você adquire @Compendium[pf2e.ancestryfeatures.HHVQDp61ehcpdiU8]{Visão no Escuro}.</p>"
+  },
+  "dkLPJjPE0DbYRZ8k": {
+    "name": "Estudioso (Ocultismo)",
+    "description": "<p>Você tem um talento especial para aprender e se isolou do mundo exterior para aprender tudo o que podia. Você leu sobre tantos lugares e coisas maravilhosas em seus livros e sempre sonhou em um dia ver tudo isso ao vivo. Eventualmente, essa curiosidade o levou a abandonar seus estudos e se tornar um aventureiro.</p>\n<p>Escolha dois aumentos de habilidade. Um deve ser em Inteligência ou Sabedoria, e o outro é um aumento de habilidade livre. Você é treinado em sua escolha entre as habilidades Arcana, Natureza, Ocultismo ou Religião, e a habilidade Conhecimento Acadêmico. Você ganha a proeza de habilidade @UUID[Compendium.pf2e.feats-srd.W6Gl9ePmItfDHji0] na habilidade escolhida.</p>"
+  },
+  "xLEzYoLiQpn8LRtm": {
+    "name": "Certeza (Ocultismo)",
+    "description": "<p>Mesmo nas piores circunstâncias, você pode performar tarefas básicas. Escolha uma períca na qual você é proficiente. Você pode abrir mão de rolar um teste de perícia para essa perícia e, em vez disso, receber um resultado de 10 + seu bônus de proficiência (não aplique nenhum outro bônus, penalidades ou modificadores).</p>\n<p>--- Especial Você pode escolher este talento várias vezes. Cada vez, escolha uma perícia diferente e obtenha os benefícios para essa perícia..</p>"
+  },
+  "ybDkbCbTWjX5Ydlj": {
+    "name": "Bruxo",
+    "description": "<p>Você comanda magia poderosa, não através de estudos ou devoção a algum ideal, mas como um receptáculo ou agente de um patrono transcendental misterioso que nem mesmo você compreende inteiramente. Esta entidade pode ser uma divindade disfarçada, uma fada poderosa, uma manifestação de energias naturais, um espírito antigo ou qualquer outro ser sobrenatural poderoso — mas a natureza dela é um mistério para você tanto quanto é para os outros. Através de um familiar especial, seu patrono lhe concede magias versáteis e sortilégios poderosos para usar como bem entender, embora você nunca tenha certeza se as suas ações estão servindo a um plano maior de seu patrono. @UUID[Compendium.pf2e.journals.JournalEntry.kzxu2dI7tFxv6Ix6.JournalEntryPage.fYJruhQfzs4dj0mp]{Bruxo}</p>"
+  },
+  "1xatshuB8RhLUSgo": {
+    "name": "Familiar (Bruxo)",
+    "description": "<p>Seu patrono lhe enviou um familiar, uma criatura mística que o ensina e facilita suas magias. Este familiar segue as regras apresentadas a partir da página 217$ do Livro Básico, embora seja um conduíte direto entre você e seu patrono, além de ser mais poderoso do que outros familiares. Seu familiar recebe uma habilidade de familiar extra, assim como outra habilidade extra adicional no 6º, 12º e 18º níveis. Seu familiar é a fonte e repositório das magias que seu patrono lhe concedeu, e você deve comungar com ele para preparar suas magias a cada dia usando sua conjuração de bruxo. Seu familiar conhece 10 truques mágicos e cinco magias de 1º nível, além de uma magia adicional determina pelo tema do seu patrono. Você escolhe estas magias e truques dentre as magias comuns da lista de magias correspondente à tradição de determinada pelo seu patrono ou dentre outras magias dessa tradição às quais tenha acesso.</p>\n<p>A cada vez que você avançar um nível, seu patrono ensina duas novas magias de qualquer nível de magia que você possa conjurar ao seu familiar, escolhidas dentre as magias comuns de sua tradição ou dentre outras magias às quais você tenha acesso. Talentos também podem conceder magias adicionais ao seu familiar.</p>\n<p>Seu familiar pode aprender novas magias independentemente de seu patrono. Ele pode aprender qualquer magia da lista de magias correspondente à sua tradição ao consumir fisicamente um pergaminho dessa magia em um processo que leva 1 hora. Você pode usar a atividade de exploração @Compendium[pf2e.actionspf2e.Q5iIYCFdqJFM31GW]{Aprender uma Magia} para preparar uma versão escrita especial de uma magia, que seu familiar pode então consumir como se fosse um pergaminho. Você e seu familiar podem usar a atividade Aprender uma Magia para que ele aprenda uma magia de um familiar de outro bruxo. Ambos os familiares devem estar presentes durante toda a atividade, a magia deve pertencer à lista de magias correspondente à sua tradição e você deve fornecer materiais para essa atividade, normalmente na forma de uma oferenda para o outro familiar. Você não pode preparar magias do familiar de outro bruxo.</p>\n<p>Se o seu familiar morrer, seu patrono o substitui durante sua próxima preparação diária. O novo familiar pode ser uma duplicata ou reencarnação do antigo, ou então uma entidade completamente nova, mas ele sempre conhecerá as mesmas magias que seu familiar anterior. A morte de seu familiar não afeta quaisquer magias que você já tenha preparadas.</p>"
+  },
+  "hC7JmZbGNYuVqKql": {
+    "name": "Padroeiro",
+    "description": "<p>Você não nasceu com o poder de conjurar magias, nem passou anos em devoção a tomos, divindades ou segredos místicos. Suas habilidades se originam através de um ser poderoso que o escolheu como receptáculo para seguir com sua agenda no mundo. Esta entidade normalmente é misteriosa e distante, revelando pouco de sua identidade e motivações e concedendo magias e outros poderes mágicos a você através de um familiar, que serve como conduíte para o seu poder.</p>\n<p>Um patrono pode ser uma divindade ou um semideus, um conventículo de estrigas poderosas, um senhor das fadas, um arquidiabo ou qualquer entidade similarmente potente, ou talvez várias figuras dessas trabalhando em conjunto. Conforme recebe mais do poder de seu patrono, você pode aprender mais sobre ele — certas combinações de temas e lições sugerem patronos ou motivações em particular — porém, patronos empoderam bruxos por suas próprias razões secretas, as quais eles raramente revelam por completo.</p>\n<p>No 1º nível, escolha o tema de seu patrono, que determina sua tradição de magia, uma perícia, um truque mágico especial que você recebe e uma magia adicionada ao seu familiar. Os temas de patrono são os seguintes: @Compendium[pf2e.classfeatures.VVMMJdIWL7fAsQf3]{Patrono: Baba Yaga} @Compendium[pf2e.classfeatures.NAXRmMjj0gcyD7ie]{Patrono: Maldição} @Compendium[pf2e.classfeatures.qMZiTugiLCEmkg8h]{Patrono: Destino} @Compendium[pf2e.classfeatures.4IfYHrQMosJNM8hv]{Patrono: Fervor} @Compendium[pf2e.classfeatures.XFTWJO6txmLNRLae]{Patrono: Noite} @Compendium[pf2e.classfeatures.ejmSQOJR5lJv1pzh]{Patrono: Runas} @Compendium[pf2e.classfeatures.x2gzQMPvLwHWDdAC]{Patrono: Ermos} @Compendium[pf2e.classfeatures.qf12ubZ07Q0z0NcN]{Patrono: Inverno}</p>"
+  },
+  "DGvsaydKxBO15DCt": {
+    "name": "Animal de Estimação",
+    "description": "<p>Você tem um animal de estimação — um animal Minúsculo do tipo que você escolher, como um felino, pássaro ou roedor. Ele tem o traço lacaio, o que significa que ele ganha 2 ações durante o seu turno se você usar a ação Comandar um Animal para comandá-lo; isso substitui os efeitos usuais de @UUID[Compendium.pf2e.actionspf2e.Item.q9nbyIF0PEBqMtYe]{Comandar um Animal}, e você não precisa tentar um teste de Natureza. Um animal de estimação não pode fazer Golpes. Nível O nível do seu animal de estimação é igual ao seu. Modificadores e CA Os modificadores de salvamento e CA do seu animal de estimação são iguais aos seus antes de aplicar bônus ou penalidades circunstanciais ou de condição. Ele usa 3 + seu nível como modificador para Percepção, Acrobatismo e Furtividade, e apenas seu nível como modificador para outros testes de perícia. Ele não tem nem usa seus próprios modificadores de atributo e nunca pode se beneficiar de bônus de item. Pontos de Vida Seu animal de estimação tem 5 Pontos de Vida por nível.</p>\n<p>Sentidos Seu animal de estimação tem visão na penumbra e pode ganhar sentidos adicionais por meio de perícias de animal de estimação. Velocidade Seu animal de estimação tem uma Velocidade de 7,5 metros. Você pode optar por ter um animal de estimação aquático, que respira em água em vez de ar e tem o traço aquático, sem Velocidade terrestre e uma velocidade de natação de 7,5 metros.</p>\n<p>perícias de Animal de Estimação Quando você adquirir seu animal de estimação, escolha duas das seguintes perícias. Se seu animal de estimação for um animal que naturalmente possui uma dessas perícias (por exemplo, uma coruja possui Velocidade de voo), você deve selecionar essa perícia. Seu animal de estimação não pode ser um animal que naturalmente possui mais perícias de animal de estimação do que o máximo. Em alguns casos, o Mestre pode adicionar algumas perícias de familiar às perícias de animal de estimação que você pode escolher. Anfíbio Ele ganha o traço anfíbio, permitindo que respire tanto em ar quanto em água, e tem tanto uma Velocidade terrestre quanto uma velocidade de natação, cada uma igual à sua maior Velocidade terrestre ou de natação.<br />Escavador Ele ganha uma velocidade de escavação de 1,5 metros, permitindo cavar buracos Minúsculos. Escalador Ele ganha uma velocidade de escalada de 7,5 metros. Visão no Escuro Ele ganha visão no escuro. Ecolocalização Seu animal de estimação pode usar a audição como um sentido preciso em um raio de 6 metros.<br />Movimento Veloz Aumente uma das Velocidades do animal de estimação de 7,5 metros para 12 metros. Voador Ele ganha uma velocidade de voo de 7,5 metros. Destreza Manual Ele pode usar até dois de seus membros como se fossem mãos para realizar ações de manuseio. Faro Seu animal de estimação pode usar faro como um sentido impreciso em um raio de 9 metros.<br />Resistente O PV máximo do seu animal de estimação aumenta em 2 por nível. --- Especial Você pode adquirir um novo animal de estimação ao retreinar este talento, liberando qualquer animal de estimação anterior que você possui. Se você posteriormente adquirir um familiar ou outro companheiro que use o talento de Animal de Estimação, você pode imediatamente retreinar este talento.</p>"
+  },
+  "bEW79QKSlO2vckiJ": {
+    "name": "O ressentimento",
+    "description": "<p>Um único sentimento irradiava do seu patrono no momento em que você o conheceu, tão palpável quanto o calor de uma fogueira: o desejo de ver todos os que se destacavam derrubados e todos os orgulhosos humilhados, seja para trazer justiça aos mais fracos ou pelo simples prazer de ver os poderosos derrotados. Seu patrono provavelmente está longe dos escalões superiores de sua espécie, como uma bruxa expulsa de seu clã, uma quase divindade ou um demônio de baixo escalão. Isso o deixa com ferramentas mais sutis e fracas para atingir seus objetivos: maldições, feitiços e você.</p>\n<p>Lista de Feitiços Ocultismo Habilidade do Patrono Ocultismo Lição da Impermanência da Força Seu patrono lhe ensinou que o poder pode ser tomado muito mais facilmente do que construído. Você ganha o feitiço @UUID[Compendium.pf2e.spells-srd.Item.f45JpY7Ph2cAJGW2]{Evil Eye} e seu familiar aprende @UUID[Compendium.pf2e.spells-srd.Item.J7Y7tl0bbdz7TcCc]{Enfeeble}. Familiar da Miséria Contínua Seu familiar parece hostil a todas as criaturas, exceto você, sibilando para elas se se aproximarem demais. Quando você lança ou mantém um feitiço, seu familiar pode amaldiçoar uma criatura a até 4,5 metros dele, prolongando a duração de qualquer condição negativa que a afete por 1 rodada. Este é um efeito de maldição. Isso prolonga apenas condições com duração limitada (como “1 rodada” ou “até o final do seu próximo turno”) e não impede que as condições sejam removidas por outros meios.</p>"
+  },
+  "xuZpCewHjTkIJH03": {
+    "name": "Conjuração de Bruxo",
+    "description": "<p>Utilizando seu familiar como um conduíte, seu patrono lhe fornece o poder de conjurar magias. Você pode conjurar magias usando a atividade @Compendium[pf2e.actionspf2e.aBQ8ajvEBByv45yz]{Conjurar uma Magia} e pode providenciar componentes materiais, somáticos e verbais quando conjurar magias No 1º nível, a cada manhã você pode preparar duas magias de 1º nível e cinco truques mágicos dentre as opções que seu familiar conhecer. Magias preparadas permanecem disponíveis até você conjurá-las ou preparar suas magias novamente. A quantidade de magias que você pode preparar é chamada de espaços de magia. Conforme avança de nível como bruxo, a quantidade de magias que você pode preparar por dia aumenta, assim como o maior nível de magia que você é capaz de conjurar.</p>\n<p>Algumas de suas magias exigem que você faça uma rolagem de ataque de magia para determinar sua efetividade, enquanto outras fazem com que seus inimigos rolem contra sua CD de magia (tipicamente ao tentar uma jogada de salvamento). Como seu atributo chave é Inteligência, suas rolagens de ataque de magia e CDs de magia utilizam seu modificador de Inteligência.</p>\n<p>Elevar Magias Quando receber espaços de magia de 2º nível e superiores, você pode preencher estes espaços com versões mais fortes de magias de níveis inferiores. Isto aumenta o nível da magia para corresponder ao nível do espaço de magia usado. Muitas magias possuem aprimoramentos específicos quando são elevadas para determinados níveis.</p>\n<p>Truques Mágicos Um truque mágico é um tipo especial de magia que não usa espaços de magia. Você pode conjurar um truque mágico à vontade, qualquer quantidade de vezes por dia. Um truque mágico sempre é automaticamente elevado à metade de seu nível de personagem arredondada para cima — isto normalmente é igual ao maior nível de magia que você é capaz de conjurar como um bruxo. Por exemplo: como um bruxo de 1º nível, seus truques mágicos são magias de 1º nível, enquanto que, como um bruxo de 5º nível, seus truques mágicos são magias de 3º nível.</p>"
+  },
+  "GjdKVPqEyFr42qvW": {
+    "name": "Feitiços Hex",
+    "description": "<p>Como agente favorito do seu patrono, você pode invocar o poder dele para uma intervenção mágica mais direta. Um feitiço é uma magia criada pelo seu patrono e enviada a você por meio do seu familiar, em vez de uma habilidade que você usa diretamente. Seu patrono espera que você promova os interesses dele e não aceita bem pedidos repetidos de ajuda; portanto, você só pode usar um feitiço por turno, e qualquer tentativa de usar um segundo feitiço nesse turno falhará e as ações serão perdidas.</p>\n<p>Feitiços de maldição são um tipo de feitiço de foco. Custa 1 ponto de foco para lançar um feitiço de foco, e você começa com um pool de foco de 1 ponto de foco. Você recarrega seu pool de foco durante seus preparativos diários e pode recuperar 1 ponto de foco gastando 10 minutos usando a atividade Refocar para se comunicar com seu familiar. Feitiços de foco são automaticamente aumentados para metade do seu nível arredondado para cima, assim como cantrips. Feitiços de foco não requerem slots de feitiço, e você não pode lançá-los usando slots de feitiço. Certas proezas lhe dão mais feitiços de foco. O máximo de Pontos de Foco que sua reserva de foco pode conter é igual ao número de feitiços de foco que você tem, mas nunca pode ser mais do que 3 pontos. Você aprende sua escolha do feitiço @UUID[Compendium.pf2e.spells-srd.Item.aq1yonHeYpbaj3XI]{Patron's Puppet} ou @UUID[Compendium.pf2e.spells-srd.Item.rMOI8JFJ0nT2mrCF]{Phase Familiar}, que lhe permite comandar seu familiar ou defendê-lo do perigo, respectivamente. Você aprende a maioria dos outros feitiços nas aulas de bruxaria. Feitiços Feitiços são feitiços especiais que não custam pontos de foco, então você pode lançá-los quantas vezes quiser, embora ainda possa usar apenas um feitiço por rodada. Feitiços são adicionais aos feitiços que você escolhe com o lançamento de feitiços de bruxaria e não são contados para seus feitiços preparados. Você ganha um feitiço determinado pela sua escolha de patrono.</p>"
+  },
+  "9MOHjCsvKAeuTbEt": {
+    "name": "Magia de Outro Mundo",
+    "description": "<p>Seu Élfico magia se manifesta como uma simples magia arcana, mesmo que você não tenha treinamento formal em magia. Escolha um truque mágico da lista de magias arcana. Você pode conjurar este truque mágico como um truque mágico inato arcana à vontade. Um truque mágico é elevado a um nível de magia igual a metade do seu nível arredondado para cima.</p>"
+  },
+  "3Ae7kkYeqYaoLY37": {
+    "name": "Magias Arcana Inata"
+  },
+  "orJJCb0N6H0ga322": {
+    "name": "Magias Arcana Preparada"
+  },
+  "9ZlKVqMxne7O33L3": {
+    "name": "Distorção do Vazio",
+    "description": "<p>Você invoca o Vazio para causar dano à força vital. O alvo recebe 2d4 de dano do vazio com uma jogada de salvamento de Resistência básica. Em caso de falha crítica, o alvo também fica @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled 1} até o início do seu próximo turno. --- Aumentado (+1) O dano aumenta em 1d4.</p>",
+    "target": "1 ser vivo",
+    "range": "9 metros",
+    "time": "2"
+  },
+  "NXHybER3RdeS49o0": {
+    "name": "Unir Passados",
+    "description": "<p>Você toca as testas dos alvos e os coloca em uma comunhão mental. Os alvos podem partilhar pensamentos e experiências, mas não palavras. Quando um dos alvos tentar  Recordar Conhecimento, um outro pode  Auxiliar o teste de perícia do primeiro alvo, utilizando qualquer  perícia Saber (mesmo que esse Saber normalmente não fosse ser aplicável) sem ter feito qualquer preparação para Auxiliar.</p>\n<p>--- Elevada (+1) Você pode tocar um alvo adicional para incluí-lo nos efeitos da magia. Vários alvos podem fazer testes para Auxiliar o alvo que esteja tentando Recordar Conhecimento.</p>",
+    "target": "2 criaturas dispostas",
+    "range": "toque",
+    "time": "1",
+    "duration": "1 rodada"
+  },
+  "tDw9rYJ81OrzIupI": {
+    "name": "Magias de Foco Arcano"
+  },
+  "r9M8jiTzPXBuhYT6": {
+    "name": "Mochila",
+    "description": "<p>Uma mochila comporta até 4 Volumes de itens. Se estiver carregando ou arrumando a mochila em vez de usando-a nas costas, o Volume dela é leve em vez de desprezível. Os primeiros 2 Volumes de itens em sua mochila não contam contra seu limite de Volume.</p>"
+  },
+  "4y30OtePbLDywbXv": {
+    "name": "Corda",
+    "description": "<p>10 metros de corda.</p>"
+  },
+  "oMKyQuMdGRcKBMDw": {
+    "name": "Cantil",
+    "description": "<p>Esteja cheio ou vazio, um cantil possui Volume leve e é capaz de conter até 1 dia de água para uma criatura Pequena ou Média.</p>"
+  },
+  "Q2DcjE2Cb9OrhtKr": {
+    "name": "Giz"
+  },
+  "E0opPpPr7BMTPXFm": {
+    "name": "Pederneira e Isqueiro",
+    "description": "<p>Pederneira e isqueiro são usados para criar fogo em situações onde você tenha tempo o suficiente para bater um no outro e gerar uma faísca — algo demorado e pouco prático para realizar durante um encontro. Mesmo em condições ideais, usar pederneira e isqueiro para acender uma chama requer o uso de pelo menos 3 ações, e frequentemente mais ações que isso.</p>"
+  },
+  "2zJhkpHG8sBujS8C": {
+    "name": "Rações"
+  },
+  "9tqkRmDEWilgDKE0": {
+    "name": "Tocha",
+    "description": "<p>Uma tocha emana luz brilhante em um raio de 6 metros (e luz fraca por mais 6 metros). Ela pode ser usada como uma arma improvisada que causa 1d4 de dano contundente mais 1 de dano de fogo.</p>"
+  },
+  "SGNM85Z40Zil8aKv": {
+    "name": "Esteira de Dormir",
+    "description": "<p>Uma cama enrolada</p>"
+  },
+  "bSDo7ODuZWZ5r3P9": {
+    "name": "Sabão",
+    "description": "<p>Uma barra de sabão.</p>"
+  },
+  "rwfB0EM7ZRkKUXy6": {
+    "name": "Cajado",
+    "description": "<p>Esta longa peça de madeira pode auxiliar no caminhar e desferir golpes poderosos.</p>"
+  },
+  "WSYk6Iti8bz7EEoa": {
+    "name": "Água Profana",
+    "description": "<p>A malícia de uma divindade maligna habita dentro deste frasco de água. Você ativa um frasco de água profana ao arremessá-lo como um Golpe. Ela é uma arma de arremesso simples com incremento de distância de 6 metros. Diferente de uma bomba alquímica, a água profana não adiciona o traço manuseio ao ataque feito com ela.</p>\n<p>Água profana causa 1d6 de dano maligno e 1 de dano maligno de respingo. Ela só causa dano a celestiais e criaturas que possuam fraqueza contra dano maligno. Ativação A Golpear</p>"
+  },
+  "oa3bbjnbJNnXl78U": {
+    "name": "Peças de Ouro"
+  },
+  "f6vlwePeGSIOAGw8": {
+    "name": "Boneca",
+    "description": "<p>Bonecas são encontradas em toda a Golarion em uma grande variedade de formas. Entre as mais comuns estão estatuetas pintadas em miniatura, animais de pelúcia feitos de pele e recheados com algodão, bonecas de porcelana com roupas finas e cabelos sedosos, fantoches de tecido e marionetes elaboradas. --- Este preço é para uma boneca comum de qualquer tipo.</p>"
+  },
+  "MVqDzHk2gv1PWTpH": {
+    "name": "Poção de Cura (Mínima)",
+    "description": "<p>Uma poção de cura é um frasco de líquido vermelho-rubi que causa uma sensação de formigamento enquanto cura rapidamente os ferimentos de quem a bebe. Quando bebe uma poção de cura, você recupera a quantidade listada de Pontos de Vida. A poção restaura 1d8 Pontos de Vida.</p>"
+  },
+  "oGY8j0rtmc1tj1r5": {
+    "name": "Botas Explosivas (Menores)",
+    "description": "<p>Ativar 1 (manipular) --- Esses conjuntos de foguetes vêm em pares e são presos ao calçado existente (ou aos pés de uma criatura). Inserir e alinhá-los corretamente leva 1 minuto. Ao ativar as botas explosivas, você pode @UUID[Compendium.pf2e.actionspf2e.Item.2HJ4yuEFY1Cast4h]{High Jump} ou @UUID[Compendium.pf2e.actionspf2e.Item.JUvAvruz7yRQXfz2]{Long Jump}, sem a necessidade de dar um passo primeiro.</p>"
+  },
+  "swjwrl44rURIHMuP": {
+    "name": "Roupas (Finas)",
+    "description": "<p>Roupas finas, apropriadas para um nobre ou rei, são feitas de tecidos caros, metais preciosos e padrões intricados.</p>"
+  },
+  "S5b4D76SCWOhGZGS": {
+    "name": "Anel Venenoso",
+    "description": "<p>Este anel contém um compartimento sob a moldura destinado a guardar uma pequena quantidade de veneno. Você pode determinar a verdadeira finalidade do anel com um teste bem-sucedido de @Check[perception|dc:20]. Perceber o compartimento enquanto o anel está sendo usado é mais difícil e normalmente requer um teste bem-sucedido de Percepção contra o DC de Furtividade da pessoa que está usando o anel. Você coloca o veneno dentro do anel usando o mesmo método para aplicar veneno em uma arma. Você pode liberar o veneno do anel ou consumi-lo usando uma ação Interagir se tiver uma mão livre. O compartimento do anel é grande o suficiente para conter uma quantidade eficaz da maioria dos venenos, mas é pequeno demais para conter uma quantidade significativa de outros líquidos, incluindo poções e óleos mágicos.</p>"
+  },
+  "T3eFbkr5iZ9bPUmR": {
+    "name": "Antídoto (Menor)",
+    "description": "<p>Ativar A (manipular) --- Um antídoto protege você contra toxinas. Ao beber um antídoto, você ganha um bônus de +2 em jogadas de salvamento de Fortitude contra venenos por 6 horas. @UUID[Compendium.pf2e.equipment-effects.Item.TjBxxlTvb6tJP1jS]{Effect: Antidote}</p>"
+  },
+  "HMBjljsBu7pjY0FB": {
+    "name": "Veneno de Centopeia Gigante",
+    "description": "<p>Veneno de centopeia gigante causa rigidez muscular severa. Salvamento Fortitude CD 17; Duração Máxima 6 rodadas; Estágio 1 1d6 de dano de veneno e desprevenido (1 rodada); Estágio 2 1d8 de dano de veneno e desprevenido (1 rodada); Estágio 3 1d12 de dano de veneno, desajeitado 1 e desprevenido (1 rodada) Ativação D Actions\"&gt; Interagir</p>"
+  }
+}

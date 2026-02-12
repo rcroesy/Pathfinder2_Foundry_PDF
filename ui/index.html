@@ -14,9 +14,14 @@
         <p>Escolha o JSON e selecione as seções da ficha.</p>
       </div>
       <div class="actions">
+        <div class="render-toggle">
+          <label for="renderLang">Idioma</label>
+          <input id="renderLang" type="text" value="" list="renderLangList" placeholder="PT-BR" />
+          <datalist id="renderLangList"></datalist>
+        </div>
         <button id="enableAll" class="btn">Ativar todas</button>
-        <button id="preview" class="btn">Gerar previa</button>
-        <button id="generate" class="btn primary">Gerar ficha</button>
+        <button id="preview" class="btn">Gerar previa <span class="btn-spinner"></span></button>
+        <button id="generate" class="btn primary">Gerar ficha <span class="btn-spinner"></span></button>
       </div>
     </header>
 
@@ -37,6 +42,34 @@
     <section class="panel">
       <h2>Seções</h2>
       <div id="sections" class="sections"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tradução por ID</h2>
+      <div class="translation-grid">
+        <div class="translation-form">
+          <div class="field">
+            <label for="targetLang">Idioma destino</label>
+            <input id="targetLang" type="text" value="PT-BR" list="targetLangList" />
+            <datalist id="targetLangList"></datalist>
+          </div>
+          <div class="field">
+            <label for="sourceLang">Idioma origem (opcional)</label>
+            <input id="sourceLang" type="text" placeholder="EN" list="sourceLangList" />
+            <datalist id="sourceLangList"></datalist>
+          </div>
+          <div class="translation-actions">
+            <button id="translateBtn" class="btn primary">Traduzir <span class="btn-spinner"></span></button>
+            <span id="translationStatus" class="translation-status">Verificando...</span>
+          </div>
+          <div id="translationSummary" class="translation-summary"></div>
+        </div>
+        <div class="translation-info">
+          <h3>Como funciona</h3>
+          <p>As traduções são salvas por ID em arquivos dentro de <code>locale/</code>. Se um item já tiver tradução, ele não será enviado novamente.</p>
+          <p>Descrições são limpas (HTML e UUIDs removidos) antes de traduzir para economizar caracteres.</p>
+        </div>
+      </div>
     </section>
   </main>
 
